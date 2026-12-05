@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DIF</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <p class="badge">Service online</p>
+      <h1>DIF</h1>
+      <p class="lede">
+        This deployment is running the minimal DIF web service: a static page served by a
+        Node HTTP server that also exposes a health endpoint.
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Health check</dt>
+          <dd><a href="/api/health">/api/health</a></dd>
+        </div>
+        <div>
+          <dt>Runtime</dt>
+          <dd>Node.js</dd>
+        </div>
+        <div>
+          <dt>Port</dt>
+          <dd>from <code>PORT</code>, bound to <code>0.0.0.0</code></dd>
+        </div>
+      </dl>
+      <p class="status" id="status">Checking health…</p>
+    </main>
+    <script>
+      fetch('/api/health')
+        .then((r) => r.json())
+        .then((d) => {
+          document.getElementById('status').textContent =
+            'Health: ' + d.status + ' · uptime ' + d.uptime_seconds + 's · ' + d.node;
+        })
+        .catch(() => {
+          document.getElementById('status').textContent = 'Health check failed';
+        });
+    </script>
+  </body>
+</html>
