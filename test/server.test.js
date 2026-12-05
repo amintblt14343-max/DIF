@@ -7,7 +7,8 @@ const { createServer } = require('../server.js');
 function withServer(run) {
   return async () => {
     const server = createServer();
-    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    // Bind like production (0.0.0.0) on an ephemeral port, then reach it over loopback.
+    await new Promise((resolve) => server.listen(0, '0.0.0.0', resolve));
     const { port } = server.address();
     try {
       await run(`http://127.0.0.1:${port}`);
